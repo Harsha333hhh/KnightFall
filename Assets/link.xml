@@ -1,0 +1,4 @@
+<linker>
+  <!-- Primitives add these by name at runtime; keep them from being stripped. -->
+  <assembly fullname="UnityEngine.PhysicsModule" preserve="all"/>
+</linker>

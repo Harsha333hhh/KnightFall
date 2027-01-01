@@ -1,0 +1,45 @@
+name: Test and build Android APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet run --project Tests/CoreTests
+
+  apk:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      HAS_LICENSE: ${{ secrets.UNITY_LICENSE != '' }}
+    steps:
+      - name: Explain missing licence
+        if: env.HAS_LICENSE != 'true'
+        run: echo "::warning::APK not built. Add UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD secrets (see README)."
+      - uses: actions/checkout@v4
+        if: env.HAS_LICENSE == 'true'
+        with:
+          lfs: true
+      - uses: game-ci/unity-builder@v4
+        if: env.HAS_LICENSE == 'true'
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          buildMethod: KnightFall.EditorTools.BuildScript.Build
+          allowDirtyBuild: true
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_LICENSE == 'true'
+        with:
+          name: KnightFall-apk
+          path: build/Android/KnightFall.apk
+          if-no-files-found: error
