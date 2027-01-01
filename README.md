@@ -5,6 +5,13 @@ Offline, single-player medieval combat game for Android. Unity 6.3 LTS, URP, C#.
 **Status: early prototype source. It has not been opened in Unity, built into an APK or run on a phone.**
 See [Docs/STATUS.md](Docs/STATUS.md).
 
+## Download the APK
+
+**[KnightFall Android build (Releases)](https://github.com/Harsha333hhh/KnightFall/releases)**
+
+No APK has been built yet. It appears there after the first successful GitHub build, which needs the
+three Unity secrets described below. Until they are added, the workflow fails on purpose.
+
 ## Get an APK
 
 ### On your own computer
@@ -17,8 +24,8 @@ To try it in the editor, choose **KnightFall > Set Up Project**, open `Assets/Ge
 ### With GitHub Actions
 Add three repository secrets (Settings > Secrets and variables > Actions): `UNITY_LICENSE`
 (contents of your `.ulf` file), `UNITY_EMAIL`, `UNITY_PASSWORD`.
-[How to get them](https://game.ci/docs/github/activation/). Then run the workflow from the Actions tab
-and download the `KnightFall-apk` artifact. Never commit the licence file.
+[How to get them](https://game.ci/docs/github/activation/). Then run the workflow from the Actions tab.
+The APK is published to Releases and attached to the run as `KnightFall-apk`. Never commit the licence file.
 
 ## Controls
 - Left side: movement (push fully to run). Right side: look.
